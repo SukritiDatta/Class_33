@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Palindrome Checker</title>
+</head>
+
+<body>
+    <h2>Palindrome Checker</h2>
+    <input type="text" id="userInput" placeholder="Enter a word or a sentence.">
+    <button onclick="checkPalindrome()">Check</button>
+    <b>
+        <p id="result"></p>
+    </b>
+    <script>
+        function checkPalindrome() {
+            var myString = document.getElementById("userInput").value;
+
+            var input = myString.replace(/[^A-Z0-9]/ig, "").toLowerCase();
+             
+            var reversedInput = input.split('').reverse().join('') ;
+            if (input === "") {
+                document.getElementById("result").innerHTML= "Please enter an word or sentence" ;
+            } else if  (input === reversedInput ) {
+                document.getElementById("result").innerHTML =  myString + " is a Palindrome" ;
+            } else {
+                 document.getElementById("result").innerHTML = myString + " isn't a Palindrome";
+            } 
+
+        }
+    </script>
+</body>
+
+</html>
